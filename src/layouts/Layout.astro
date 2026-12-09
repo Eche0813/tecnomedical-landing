@@ -4,9 +4,9 @@
  * Define la estructura HTML base, metas SEO, preconexiones DNS, fuentes globales, header adaptativo y footer.
  */
 
-import '../styles/global.css';
-import { SITE_CONFIG } from '../config/site';
-import Analytics from '@vercel/analytics/astro';
+import "../styles/global.css";
+import { SITE_CONFIG } from "../config/site";
+import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
 
 /**
@@ -24,17 +24,20 @@ interface Props {
 const {
   title = "TECNOMEDICALS S.A.S. | Equipos de Oxigenoterapia y Salud en Casa",
   description = "Acompañamiento, venta y alquiler de concentradores de oxígeno, CPAP y tecnología médica para el cuidado de tu familia con envío a toda Colombia.",
-  image = "/og-image.jpg"
+  image = "/og-image.jpg",
 } = Astro.props;
 
 // URL canónica para evitar contenido duplicado en motores de búsqueda
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://tecnomedical.com');
+const canonicalURL = new URL(
+  Astro.url.pathname,
+  Astro.site || "https://tecnomedical.com",
+);
 
 // Enlace dinamizado a WhatsApp utilizando la configuración centralizada
 const headerWhatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(SITE_CONFIG.defaultWhatsappMessage)}`;
 ---
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
@@ -62,87 +65,160 @@ const headerWhatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${en
     <meta property="twitter:image" content={new URL(image, Astro.url)} />
 
     <!-- Preconexión DNS crítica para acelerar imágenes de Google y fuentes -->
-    <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin />
+    <link
+      rel="preconnect"
+      href="https://lh3.googleusercontent.com"
+      crossorigin
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
     <!-- Meta pixel Code -->
     <script is:inline>
-          !function(f,b,e,v,n,t,s)
-          {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-          n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-          if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-          n.queue=[];t=b.createElement(e);t.async=!0;
-          t.src=v;s=b.getElementsByTagName(e)[0];
-          s.parentNode.insertBefore(t,s)}(window, document,'script',
-          'https://connect.facebook.net/en_US/fbevents.js');
-          fbq('init', '2906382666389120');
-          fbq('track', 'PageView');
-        </script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=2906382666389120&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () {
+          n.callMethod
+            ? n.callMethod.apply(n, arguments)
+            : n.queue.push(arguments);
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = !0;
+        n.version = "2.0";
+        n.queue = [];
+        t = b.createElement(e);
+        t.async = !0;
+        t.src = v;
+        s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s);
+      })(
+        window,
+        document,
+        "script",
+        "https://connect.facebook.net/en_US/fbevents.js",
+      );
+      fbq("init", "2906382666389120");
+      fbq("track", "PageView");
+    </script>
+    <noscript>
+      <img
+        height="1"
+        width="1"
+        style="display:none"
+        src="https://www.facebook.com/tr?id=2906382666389120&ev=PageView&noscript=1"
+      />
+    </noscript>
+    <!-- End Meta Pixel Code -->
 
     <!-- Fuente Inter con font-display=swap para evitar bloqueo de renderizado -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  
+
   <body class="bg-slate-50 text-[#1A1A1A] font-sans antialiased selection:bg-[#0082C3] selection:text-white flex flex-col min-h-screen">
-    
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-          
-          <a href="/" class="flex items-center gap-2.5 sm:gap-3 group no-underline shrink-0">
-            <img 
-              src="/Logo.jpeg" 
-              alt="Logo Tecnomedicals S.A.S." 
-              class="h-12 sm:h-14 md:h-16 w-auto object-contain transition-transform group-hover:scale-105"
-              loading="eager"
-              fetchpriority="high"
-              width="180"
-              height="64"
-            />
-            <div class="flex flex-col">
-              <span class="text-xl sm:text-2xl md:text-3xl font-black text-[#0082C3] tracking-tight leading-none">
-                TECNOMEDICALS <span class="text-[#003B73]">S.A.S.</span>
-              </span>
-            </div>
-          </a>
-          
-          <nav class="hidden md:flex items-center gap-6 text-sm font-medium" aria-label="Navegación principal">
-            <a href="/" class="text-slate-700 hover:text-[#0082C3] transition">Inicio</a>
-            <a href="/catalogo" class="text-slate-700 hover:text-[#0082C3] transition font-semibold">Catálogo</a>
-            <a href="/quienes-somos" class="text-slate-700 hover:text-[#0082C3] transition font-semibold">Quiénes Somos</a>
-            <a 
-              href={headerWhatsappUrl} 
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center px-4 py-2 rounded-xl bg-[#0082C3] hover:bg-[#003B73] text-white font-semibold text-sm transition-all shadow-xs hover:shadow-md"
-            >
-              Contacto
-            </a>
-          </nav>
+        <a
+          href="/"
+          class="flex items-center gap-2.5 sm:gap-3 group no-underline shrink-0"
+        >
+          <img
+            src="/Logo.jpeg"
+            alt="Logo Tecnomedicals S.A.S."
+            class="h-12 sm:h-14 md:h-16 w-auto object-contain transition-transform group-hover:scale-105"
+            loading="eager"
+            fetchpriority="high"
+            width="180"
+            height="64"
+          />
+          <div class="flex flex-col">
+            <span class="text-xl sm:text-2xl md:text-3xl font-black text-[#0082C3] tracking-tight leading-none">
+              TECNOMEDICALS <span class="text-[#003B73]">S.A.S.</span>
+            </span>
+          </div>
+        </a>
 
-          <button 
-            id="menu-toggle-btn"
-            type="button" 
-            class="md:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0082C3]"
-            aria-label="Abrir o cerrar menú de navegación"
-            aria-expanded="false"
+        <nav
+          class="hidden md:flex items-center gap-6 text-sm font-medium"
+          aria-label="Navegación principal"
+        >
+          <a href="/" class="text-slate-700 hover:text-[#0082C3] transition">
+            Inicio
+          </a>
+          <a
+            href="/catalogo"
+            class="text-slate-700 hover:text-[#0082C3] transition font-semibold"
           >
-            <svg id="menu-icon" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
+            Catálogo
+          </a>
+          <a
+            href="/quienes-somos"
+            class="text-slate-700 hover:text-[#0082C3] transition font-semibold"
+          >
+            Quiénes Somos
+          </a>
+          <a
+            href={headerWhatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center px-4 py-2 rounded-xl bg-[#0082C3] hover:bg-[#003B73] text-white font-semibold text-sm transition-all shadow-xs hover:shadow-md"
+          >
+            Contacto
+          </a>
+        </nav>
+
+        <button
+          id="menu-toggle-btn"
+          type="button"
+          class="md:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0082C3]"
+          aria-label="Abrir o cerrar menú de navegación"
+          aria-expanded="false"
+        >
+          <svg
+            id="menu-icon"
+            class="w-7 h-7"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
       </div>
 
-      <div id="mobile-dropdown" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3 shadow-lg">
-        <a href="/" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#0082C3]">Inicio</a>
-        <a href="/catalogo" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#0082C3]">Catálogo</a>
-        <a href="/quienes-somos" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#0082C3]">Quiénes Somos</a>
-        <a 
-          href={headerWhatsappUrl} 
+      <div
+        id="mobile-dropdown"
+        class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3 shadow-lg"
+      >
+        <a
+          href="/"
+          class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#0082C3]"
+        >
+          Inicio
+        </a>
+        <a
+          href="/catalogo"
+          class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#0082C3]"
+        >
+          Catálogo
+        </a>
+        <a
+          href="/quienes-somos"
+          class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#0082C3]"
+        >
+          Quiénes Somos
+        </a>
+        <a
+          href={headerWhatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
           class="block text-center w-full mt-2 px-4 py-3 rounded-xl bg-[#0082C3] text-white font-bold text-sm shadow-xs"
@@ -158,40 +234,82 @@ src="https://www.facebook.com/tr?id=2906382666389120&ev=PageView&noscript=1"
 
     <footer class="bg-[#003B73] text-slate-200 py-12 border-t-4 border-[#0082C3]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
-        
         <div>
-          <p class="text-white font-extrabold text-lg mb-2 tracking-tight">{SITE_CONFIG.name}</p>
+          <p class="text-white font-extrabold text-lg mb-2 tracking-tight">
+            {SITE_CONFIG.name}
+          </p>
           <p class="text-sm text-slate-200 leading-relaxed">
-            Especialistas en oxigenación portátil, oxigenoterapia y terapia del sueño. Desde 2020 acompañamos a nuestros pacientes y sus familias con soluciones respiratorias confiables.
+            Especialistas en oxigenación portátil, oxigenoterapia y terapia del
+            sueño. Desde 2020 acompañamos a nuestros pacientes y sus familias
+            con soluciones respiratorias confiables.
           </p>
         </div>
 
         <div>
-          <p class="text-white font-bold text-sm mb-3 border-b border-white/10 pb-1">Atención al Cliente</p>
-          <p class="text-sm text-slate-200">Lunes a Viernes: 8:00 AM - 6:00 PM</p>
+          <p class="text-white font-bold text-sm mb-3 border-b border-white/10 pb-1">
+            Atención al Cliente
+          </p>
+          <p class="text-sm text-slate-200">
+            Lunes a Viernes: 8:00 AM - 6:00 PM
+          </p>
           <p class="text-sm text-slate-200 mt-1">Sábados: 8:00 AM - 1:00 PM</p>
         </div>
 
         <div>
-          <p class="text-white font-bold text-sm mb-3 border-b border-white/10 pb-1">Contáctanos</p>
-          <p class="text-sm text-slate-200">WhatsApp: {SITE_CONFIG.whatsappFormatted}</p>
-          <p class="text-sm text-slate-200 mt-1">Correo Electrónico: tecnomedicalssas@gmail.com</p>
+          <p class="text-white font-bold text-sm mb-3 border-b border-white/10 pb-1">
+            Contáctanos
+          </p>
+          <p class="text-sm text-slate-200">
+            WhatsApp: {SITE_CONFIG.whatsappFormatted}
+          </p>
+          <p class="text-sm text-slate-200 mt-1">
+            Correo Electrónico: tecnomedicalssas@gmail.com
+          </p>
           <p class="text-sm text-slate-200 mt-1">Rionegro, Antioquia</p>
         </div>
 
         <div>
-          <p class="text-white font-bold text-sm mb-3 border-b border-white/10 pb-1">Información Legal</p>
+          <p class="text-white font-bold text-sm mb-3 border-b border-white/10 pb-1">
+            Información Legal
+          </p>
           <ul class="space-y-1.5 text-sm">
-            <li><a href="#" class="hover:text-white transition-colors">Política de Tratamiento de Datos</a></li>
-            <li><a href="#" class="hover:text-white transition-colors">Términos y Condiciones</a></li>
-            <li><a href="#" class="hover:text-white transition-colors">Políticas de Envío, Cambios y Garantías</a></li>
+            <li>
+              <a
+                href="public\docs\politica-tratamiento-datos.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-white transition-colors"
+              >
+                Política de Tratamiento de Datos
+              </a>
+            </li>
+            <li>
+              <a
+                href="public\docs\terminos-y-condiciones.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-white transition-colors"
+              >
+                Términos y Condiciones
+              </a>
+            </li>
+            <li>
+              <a
+                href="public\docs\politica-envios-garantias.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-white transition-colors"
+              >
+                Políticas de Envío, Cambios y Garantías
+              </a>
+            </li>
           </ul>
         </div>
-
       </div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-white/10 text-xs text-center text-slate-300">
-        &copy; {new Date().getFullYear()} {SITE_CONFIG.name} Todos los derechos reservados.
+        &copy; {new Date().getFullYear()} {SITE_CONFIG.name} Todos los derechos
+        reservados.
       </div>
     </footer>
 
@@ -199,16 +317,16 @@ src="https://www.facebook.com/tr?id=2906382666389120&ev=PageView&noscript=1"
       /**
        * Inicializa el listener para desplegar/contraer el menú móvil al hacer clic.
        */
-      const menuBtn = document.getElementById('menu-toggle-btn');
-      const mobileDropdown = document.getElementById('mobile-dropdown');
+      const menuBtn = document.getElementById("menu-toggle-btn");
+      const mobileDropdown = document.getElementById("mobile-dropdown");
 
-      menuBtn?.addEventListener('click', () => {
-        const isHidden = mobileDropdown?.classList.toggle('hidden');
-        menuBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+      menuBtn?.addEventListener("click", () => {
+        const isHidden = mobileDropdown?.classList.toggle("hidden");
+        menuBtn.setAttribute("aria-expanded", isHidden ? "false" : "true");
       });
     </script>
 
     <Analytics />
-    <SpeedInsights/>
+    <SpeedInsights />
   </body>
 </html>
